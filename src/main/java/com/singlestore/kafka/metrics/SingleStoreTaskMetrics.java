@@ -1,7 +1,6 @@
 package com.singlestore.kafka.metrics;
 
 import java.util.stream.Collectors;
-import org.apache.kafka.common.utils.Sanitizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -77,12 +76,12 @@ public class SingleStoreTaskMetrics implements SingleStoreTaskMetricsMXBean {
     private ObjectName createObjectName(Map<String, String> customMetricTags) {
         String name = String.format(
             "singlestore.kafka:type=connector-metrics,context=sink,connector-name=%s,task=%s",
-            Sanitizer.jmxSanitize(connectorName),
-            Sanitizer.jmxSanitize(taskId)
+            JmxSanitizer.jmxSanitize(connectorName),
+            JmxSanitizer.jmxSanitize(taskId)
         );
         if (customMetricTags != null && !customMetricTags.isEmpty()) {
             String customTags = customMetricTags.entrySet().stream()
-                .map(e -> e.getKey() + "=" + Sanitizer.jmxSanitize(e.getValue()))
+                .map(e -> e.getKey() + "=" + JmxSanitizer.jmxSanitize(e.getValue()))
                 .collect(Collectors.joining(","));
             name += "," + customTags;
         }
